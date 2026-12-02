@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Planned local retrieval and citation flow</title>
+  <desc id="desc">The local import CLI checks rights, normalizes and embeds chunks, and stores versioned evidence in PostgreSQL with pgvector. A technical question goes through FastAPI, which retrieves active evidence. An offline provider proposes a passage and chunk ID. FastAPI verifies the citation against stored provenance and the React UI shows the verified answer or abstention.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#465b75"/></marker>
+  </defs>
+  <style>
+    text {font-family:system-ui,-apple-system,sans-serif;fill:#162947}
+    .heading {font-weight:750;font-size:26px}
+    .label {font-weight:700;font-size:18px}
+    .detail {font-size:15px;fill:#344d69}
+    .boundary {font-weight:700;font-size:15px;fill:#35618a;letter-spacing:1px}
+    .edge {fill:none;stroke:#465b75;stroke-width:2;marker-end:url(#arrow)}
+  </style>
+  <rect x="1" y="1" width="798" height="518" rx="22" fill="#f5f9fe" stroke="#b3c5d8"/>
+  <rect x="32" y="69" width="736" height="122" rx="12" fill="#edf4fb" stroke="#7496b5" stroke-dasharray="6 4"/>
+  <rect x="32" y="218" width="736" height="259" rx="12" fill="#edf4fb" stroke="#7496b5" stroke-dasharray="6 4"/>
+  <path class="edge" d="M250 143H295"/>
+  <path class="edge" d="M505 143H550"/>
+  <path class="edge" d="M655 175V202H400V250"/>
+  <path class="edge" d="M250 282H295"/>
+  <path class="edge" d="M505 282H550"/>
+  <path class="edge" d="M655 314V378"/>
+  <path class="edge" d="M550 410H505"/>
+  <rect x="40" y="111" width="210" height="64" rx="9" fill="#e2f1ff" stroke="#759bbb"/>
+  <rect x="295" y="111" width="210" height="64" rx="9" fill="#ffffff" stroke="#8ea5be"/>
+  <rect x="550" y="111" width="210" height="64" rx="9" fill="#e1f4ec" stroke="#6e9a87"/>
+  <rect x="40" y="250" width="210" height="64" rx="9" fill="#e2f1ff" stroke="#759bbb"/>
+  <rect x="295" y="250" width="210" height="64" rx="9" fill="#ffffff" stroke="#8ea5be"/>
+  <rect x="550" y="250" width="210" height="64" rx="9" fill="#ffffff" stroke="#8ea5be"/>
+  <rect x="550" y="378" width="210" height="64" rx="9" fill="#fff1df" stroke="#b99766"/>
+  <rect x="40" y="378" width="465" height="64" rx="9" fill="#e1f4ec" stroke="#6e9a87"/>
+  <text class="heading" x="40" y="48">From authorized source to verified citation</text>
+  <text class="boundary" x="50" y="97">01 · LOCAL IMPORT</text>
+  <text class="label" x="64" y="138">Technical files</text>
+  <text class="detail" x="64" y="159">Operator manifest</text>
+  <text class="label" x="319" y="138">Import CLI</text>
+  <text class="detail" x="319" y="159">Rights, chunks, vectors</text>
+  <text class="label" x="574" y="138">Postgres + pgvector</text>
+  <text class="detail" x="574" y="159">Versioned evidence</text>
+  <text class="boundary" x="50" y="240">02 · QUESTION AND ANSWER</text>
+  <text class="label" x="64" y="277">React UI</text>
+  <text class="detail" x="64" y="298">Technical question</text>
+  <text class="label" x="319" y="277">FastAPI retrieval</text>
+  <text class="detail" x="319" y="298">Active revisions only</text>
+  <text class="label" x="574" y="277">Offline provider</text>
+  <text class="detail" x="574" y="298">Candidate excerpt + ID</text>
+  <text class="label" x="574" y="405">FastAPI verifier</text>
+  <text class="detail" x="574" y="426">ID, digest, exact span</text>
+  <text class="label" x="64" y="405">Verified citation or abstention</text>
+  <text class="detail" x="64" y="426">React renders only backend-verified provenance</text>
+</svg>
