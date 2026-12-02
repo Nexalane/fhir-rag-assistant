@@ -1,5 +1,7 @@
 # Planned architecture
 
+[Detailed architecture views](docs/architecture/flows.md). The text-format, extractive baseline below is the first increment; see [full-MVP gates](docs/architecture/full-mvp.md) for HTML, JSON and practical local providers.
+
 Python/FastAPI owns import/query orchestration and policy; PostgreSQL with pgvector owns versioned source metadata, text and embeddings; React/TypeScript renders answers and server-generated provenance. The MVP is single-user on loopback with no public listener, indexing crawler, uploads via the browser or external API calls.
 
 ```mermaid
