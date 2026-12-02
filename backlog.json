@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "milestones": [
+    {
+      "id": "foundation",
+      "title": "Foundation"
+    },
+    {
+      "id": "mvp",
+      "title": "Synthetic or offline MVP"
+    },
+    {
+      "id": "extension",
+      "title": "Optional extension"
+    }
+  ],
+  "labels": [
+    {
+      "id": "architecture",
+      "description": "Project boundaries and internal design"
+    },
+    {
+      "id": "feature",
+      "description": "Planned functionality"
+    },
+    {
+      "id": "testing",
+      "description": "Fixtures, automated tests or evaluation"
+    },
+    {
+      "id": "docs",
+      "description": "Contributor and user documentation"
+    },
+    {
+      "id": "security",
+      "description": "Security, privacy, integrity or distribution controls"
+    }
+  ],
+  "project": "fhir-rag-assistant",
+  "issues": [
+    {
+      "id": "import-rights-schema",
+      "title": "Define the source and rights manifest",
+      "status": "planned",
+      "milestone": "foundation",
+      "labels": [
+        "docs",
+        "security"
+      ],
+      "depends_on": [],
+      "description": "Specify a manifest for local authorization, exact document revisions and excerpt rights.",
+      "acceptance": [
+        "Manifest requires title, publisher, approved canonical URL, revision, rights evidence and permissions; missing or denied rights block before indexing."
+      ],
+      "test": [
+        "Validate synthetic accepted and denied manifests with no network."
+      ],
+      "docs": [
+        "Document operator attestation, permissions and local source limits."
+      ],
+      "security": [
+        "Never infer rights from accessibility; no bundled third-party content."
+      ]
+    },
+    {
+      "id": "dependency-license-review",
+      "title": "Review exact runtime and build dependencies",
+      "status": "planned",
+      "milestone": "foundation",
+      "labels": [
+        "docs",
+        "security"
+      ],
+      "depends_on": [],
+      "description": "Pin and assess Python/JS dependencies, database image and transitive notices.",
+      "acceptance": [
+        "Inventory identifies exact versions, licenses and release artifacts; no weights or remote provider terms are assumed."
+      ],
+      "test": [
+        "Compare lockfiles and selected image manifests to inventory."
+      ],
+      "docs": [
+        "Record upstream evidence, notices and unresolved distribution gates."
+      ],
+      "security": [
+        "No auto-download of corpora or weights."
+      ]
+    },
+    {
+      "id": "provider-boundaries",
+      "title": "Implement offline embedding and answer interfaces",
+      "status": "planned",
+      "milestone": "foundation",
+      "labels": [
+        "architecture",
+        "testing",
+        "security"
+      ],
+      "depends_on": [],
+      "description": "Separate embedding from answer interfaces with deterministic offline implementations.",
+      "acceptance": [
+        "Default configuration runs without secrets, network or tools; incompatible embedding dimensions are rejected."
+      ],
+      "test": [
+        "Assert deterministic vector/response contracts and deny external sockets during tests."
+      ],
+      "docs": [
+        "Document adapter inputs, outputs and remote-provider gate."
+      ],
+      "security": [
+        "Only bounded authorized chunks reach the provider; remote calls unavailable in MVP."
+      ]
+    },
+    {
+      "id": "local-ingest-revoke",
+      "title": "Implement transactional local import and revocation",
+      "status": "planned",
+      "milestone": "mvp",
+      "labels": [
+        "feature",
+        "testing",
+        "security"
+      ],
+      "depends_on": [
+        "import-rights-schema",
+        "provider-boundaries",
+        "dependency-license-review"
+      ],
+      "description": "Normalize and chunk local text; persist rights state, revisions, checksums and embeddings together.",
+      "acceptance": [
+        "Duplicate imports are idempotent and revocation removes text and embeddings from active retrieval and citation resolution."
+      ],
+      "test": [
+        "Exercise rollback, changed revision, absent permissions, symlink rejection and repeat import against local Postgres."
+      ],
+      "docs": [
+        "Document local CLI workflow, format limits, provenance and revocation."
+      ],
+      "security": [
+        "No path escapes or active markup execution; guard input size and sensitive content handling."
+      ]
+    },
+    {
+      "id": "rank-versioned-chunks",
+      "title": "Retrieve versioned chunks with pgvector",
+      "status": "planned",
+      "milestone": "mvp",
+      "labels": [
+        "feature",
+        "testing"
+      ],
+      "depends_on": [
+        "local-ingest-revoke"
+      ],
+      "description": "Run exact top-k on matching active revisions and the configured embedding version.",
+      "acceptance": [
+        "Retrieval excludes denied and revoked revisions and resolves equal-distance ties deterministically."
+      ],
+      "test": [
+        "Integration tests assert expected ranks, tie-breaks and no incompatible dimensions."
+      ],
+      "docs": [
+        "Document ranking, thresholds and reindexing trigger."
+      ],
+      "security": [
+        "Parameterize all database queries; keep query text out of logs."
+      ]
+    },
+    {
+      "id": "verify-cited-answers",
+      "title": "Verify extracted answers and citation integrity",
+      "status": "planned",
+      "milestone": "mvp",
+      "labels": [
+        "feature",
+        "testing",
+        "security"
+      ],
+      "depends_on": [
+        "rank-versioned-chunks"
+      ],
+      "description": "Add the technical scope gate, verified answer spans and backend-generated citations.",
+      "acceptance": [
+        "Invalid or missing citations, weak evidence, unsafe scope or an altered source produce abstention; canonical metadata comes from stored authorized records."
+      ],
+      "test": [
+        "Test mismatched offsets/revisions, fabricated IDs, malicious corpus instructions, unsupported claims and clinical prompts."
+      ],
+      "docs": [
+        "Document the response and abstention contract."
+      ],
+      "security": [
+        "Treat model responses and all source text as untrusted; no actions or raw URLs sourced from model text."
+      ]
+    },
+    {
+      "id": "technical-assistant-ui",
+      "title": "Build a local React TypeScript interface",
+      "status": "planned",
+      "milestone": "mvp",
+      "labels": [
+        "feature",
+        "testing",
+        "docs"
+      ],
+      "depends_on": [
+        "verify-cited-answers"
+      ],
+      "description": "Render technical-only guidance, answer excerpts, citations and clear abstentions.",
+      "acceptance": [
+        "The loopback UI displays source title/revision/section and does not render active model or source markup."
+      ],
+      "test": [
+        "Test key UI states and unsafe-link or markup handling."
+      ],
+      "docs": [
+        "Document local use and data restrictions."
+      ],
+      "security": [
+        "Never present clinical guidance or automatically access external source links."
+      ]
+    },
+    {
+      "id": "offline-release-eval",
+      "title": "Set offline evaluation and release gates",
+      "status": "planned",
+      "milestone": "mvp",
+      "labels": [
+        "testing",
+        "security",
+        "docs"
+      ],
+      "depends_on": [
+        "technical-assistant-ui"
+      ],
+      "description": "Evaluate the full local stack with original synthetic technical text and questions.",
+      "acceptance": [
+        "Offline run meets the architecture recall, citation and abstention gates and records fixture counts and zero external requests."
+      ],
+      "test": [
+        "Run unit, integration and versioned offline eval jobs with fixed vectors, fixture provenance and blocked network."
+      ],
+      "docs": [
+        "Document commands, thresholds and what the results do not establish."
+      ],
+      "security": [
+        "Negative cases include prompt injection, revoked rights, forged citations and out-of-scope requests."
+      ]
+    },
+    {
+      "id": "model-and-index-assessment",
+      "title": "Assess optional model and index changes",
+      "status": "planned",
+      "milestone": "extension",
+      "labels": [
+        "architecture",
+        "testing",
+        "security"
+      ],
+      "depends_on": [
+        "offline-release-eval"
+      ],
+      "description": "Compare exact scans with alternatives and evaluate opt-in model options.",
+      "acceptance": [
+        "No change is enabled without an ADR covering corpus/model rights, egress, embedding migration and re-running the offline gates."
+      ],
+      "test": [
+        "Evaluate candidates against the same fixed production-independent fixtures."
+      ],
+      "docs": [
+        "Record alternatives and explicitly state blocked or deferred changes."
+      ],
+      "security": [
+        "Remote provider remains denied by default; review retention and data policy before any expansion."
+      ]
+    }
+  ]
+}
