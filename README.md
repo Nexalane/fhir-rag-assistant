@@ -37,6 +37,12 @@ Expect the revision 2 quote to pass and the altered, revoked and out-of-scope ex
 
 The baseline design is single-user on loopback. Embedding and answer providers are separate; the deterministic, extractive baseline does not need a large language model, API key, or external runtime requests. Broader input formats and practical local model adapters are design work, not baseline capabilities. Remote providers are outside the current baseline.
 
+## UI concept — not implemented
+
+![Proposed evidence review: a synthetic technical question, an extractive answer and the revision-two source passage.](docs/assets/evidence-concept.svg)
+
+If the revision is revoked, abstain instead of quoting. This design preview uses invented data and illustrates the [worked example](docs/synthetic-citation-walkthrough.md); it is not a screenshot of a running product.
+
 ## Scope and license
 
 Use original synthetic technical text and questions for demonstrations. Do not enter patient records, clinical notes, credentials, or other sensitive material. This is not for diagnosis, treatment, clinical workflows, or verification of regulatory or standards compliance.
